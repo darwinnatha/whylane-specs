@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="WhyLane">
+  <title>WhyLane</title>
+  <rect width="32" height="32" rx="7.5" fill="#0B0E14"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="none" stroke="#FFFFFF" stroke-opacity="0.10"/>
+  <g transform="translate(4.571 4.429) scale(0.952381)" fill="none" stroke="#F1F5F9" stroke-width="2.9" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2.65 7.1 L7.05 21.2 L11.65 10.2 L16.25 21.2 L19.85 5.9"/><circle cx="20.65" cy="3.5" r="1.85" fill="#F1F5F9" stroke="none"/></g>
+</svg>

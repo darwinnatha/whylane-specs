@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhyLane — Design System</title>
+<meta name="description" content="WhyLane design system: color, typography, spacing, logo system, components, diagnostic card and system states.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="icon" href="brand/logos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="docs-header">
+  <div class="container docs-header__inner">
+    <a class="docs-brand" href="index.html" aria-label="WhyLane home">
+      <svg class="docs-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+           stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M2.65 7.1 L7.05 21.2 L11.65 10.2 L16.25 21.2 L19.85 5.9"/>
+        <circle cx="20.65" cy="3.5" r="1.85" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>WhyLane</span>
+      <span class="docs-brand__sep" aria-hidden="true">/</span>
+      <span class="docs-brand__title">Design System</span>
+    </a>
+    <div class="docs-actions">
+      <span class="header-note">v1.0</span>
+      <div class="segmented" role="group" aria-label="Theme">
+        <button class="segmented__btn" type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
+        <button class="segmented__btn" type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      </div>
+      <a class="btn btn--secondary btn--sm" href="index.html">Landing page</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="container container--wide docs-shell">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <nav class="docs-nav" aria-label="Sections">
+    <span class="docs-nav__title">Contents</span>
+    <a href="#foundations">Foundations</a>
+    <a href="#color">Color</a>
+    <a href="#typography">Typography</a>
+    <a href="#space">Space &amp; shape</a>
+    <a href="#logo">Logo system</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#badges">Badges</a>
+    <a href="#fields">Fields</a>
+    <a href="#diagnostic">Diagnostic card</a>
+    <a href="#states">System states</a>
+    <a href="#rules">Usage rules</a>
+  </nav>
+
+  <div class="docs-content">
+
+    <!-- ==================== FOUNDATIONS ==================== -->
+    <section class="doc-section" id="foundations">
+      <div class="doc-head">
+        <p class="eyebrow">WhyLane / v1.0</p>
+        <h1>Design System</h1>
+        <p>A visual language built for evidence. One action colour, one accent reserved for the root cause, and monospaced proof wherever a number makes a claim.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--4">
+        <div class="panel">
+          <p class="doc-sub">Mode</p>
+          <p style="font-size: var(--fs-h3); font-weight: var(--fw-semibold)">Dark first</p>
+          <p class="muted" style="font-size: var(--fs-caption); margin-top: var(--space-1)">Light theme for reports</p>
+        </div>
+        <div class="panel">
+          <p class="doc-sub">Grid</p>
+          <p style="font-size: var(--fs-h3); font-weight: var(--fw-semibold)">8 px</p>
+          <p class="muted" style="font-size: var(--fs-caption); margin-top: var(--space-1)">4 px half-step only</p>
+        </div>
+        <div class="panel">
+          <p class="doc-sub">Contrast</p>
+          <p style="font-size: var(--fs-h3); font-weight: var(--fw-semibold)">WCAG AA</p>
+          <p class="muted" style="font-size: var(--fs-caption); margin-top: var(--space-1)">≥ 4.5:1 for body text</p>
+        </div>
+        <div class="panel">
+          <p class="doc-sub">Type</p>
+          <p style="font-size: var(--fs-h3); font-weight: var(--fw-semibold)">Manrope</p>
+          <p class="muted" style="font-size: var(--fs-caption); margin-top: var(--space-1)">+ IBM Plex Mono</p>
+        </div>
+      </div>
+
+      <div class="panel doc-gap-lg">
+        <ul class="rule-list">
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+            <span><strong>Structure with hairlines.</strong> 1 px borders and spacing define hierarchy. No diffuse shadows, no glows.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+            <span><strong>Amber means cause.</strong> <span class="mono">#F5B041</span> is reserved for the probable root cause. Alerts use the orange state colour.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+            <span><strong>Numbers are mono and tabular.</strong> Every metric, endpoint and file path uses IBM Plex Mono with <span class="mono">tabular-nums</span>.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== COLOR ==================== -->
+    <section class="doc-section" id="color">
+      <div class="doc-head">
+        <p class="eyebrow">01 / Foundations</p>
+        <h2>Color</h2>
+        <p>60–30–10 in practice: graphite surfaces, one electric blue for action, amber only for the revealed cause. State colours always ship with an icon and a text label.</p>
+      </div>
+
+      <p class="doc-sub">Surfaces &amp; neutrals — 60%</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#0B0E14"></div>
+          <div class="swatch__meta"><span class="swatch__name">Canvas</span><span class="swatch__value">#0B0E14</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#131822"></div>
+          <div class="swatch__meta"><span class="swatch__name">Surface</span><span class="swatch__value">#131822</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#1A202D"></div>
+          <div class="swatch__meta"><span class="swatch__name">Surface hover</span><span class="swatch__value">#1A202D</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#232B3A"></div>
+          <div class="swatch__meta"><span class="swatch__name">Border subtle</span><span class="swatch__value">#232B3A</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#343F54"></div>
+          <div class="swatch__meta"><span class="swatch__name">Border strong</span><span class="swatch__value">#343F54</span></div>
+        </div>
+      </div>
+
+      <p class="doc-sub doc-gap-lg">Text</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#F1F5F9"></div>
+          <div class="swatch__meta"><span class="swatch__name">Text primary</span><span class="swatch__value">#F1F5F9</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#94A3B8"></div>
+          <div class="swatch__meta"><span class="swatch__name">Text secondary</span><span class="swatch__value">#94A3B8</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#64748B"></div>
+          <div class="swatch__meta"><span class="swatch__name">Text muted</span><span class="swatch__value">#64748B</span></div>
+        </div>
+      </div>
+
+      <p class="doc-sub doc-gap-lg">Brand &amp; accent — 30% / 10%</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#3563F0"></div>
+          <div class="swatch__meta"><span class="swatch__name">Brand primary</span><span class="swatch__value">#3563F0</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#2952D1"></div>
+          <div class="swatch__meta"><span class="swatch__name">Primary hover</span><span class="swatch__value">#2952D1</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#5B8CFF"></div>
+          <div class="swatch__meta"><span class="swatch__name">Brand link</span><span class="swatch__value">#5B8CFF</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip swatch__chip--tint"><div class="swatch__tint"></div></div>
+          <div class="swatch__meta"><span class="swatch__name">Brand tint</span><span class="swatch__value">rgba(53,99,240,.12)</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#F5B041"></div>
+          <div class="swatch__meta"><span class="swatch__name">Accent amber</span><span class="swatch__value">#F5B041</span></div>
+        </div>
+      </div>
+
+      <p class="doc-sub doc-gap-lg">State colours</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#34D399"></div>
+          <div class="swatch__meta"><span class="swatch__name">Nominal</span><span class="swatch__value">#34D399</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#FB923C"></div>
+          <div class="swatch__meta"><span class="swatch__name">Slowdown</span><span class="swatch__value">#FB923C</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#F87171"></div>
+          <div class="swatch__meta"><span class="swatch__name">Critical</span><span class="swatch__value">#F87171</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#94A3B8"></div>
+          <div class="swatch__meta"><span class="swatch__name">Inconclusive</span><span class="swatch__value">#94A3B8</span></div>
+        </div>
+      </div>
+
+      <p class="doc-sub doc-gap-lg">Contrast matrix — measured</p>
+      <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>#F1F5F9</td><td>#131822</td><td class="num">16.23:1</td><td>AAA</td></tr>
+          <tr><td>#94A3B8</td><td>#131822</td><td class="num">6.93:1</td><td>AA</td></tr>
+          <tr><td>#64748B</td><td>#131822</td><td class="num">3.74:1</td><td>Large text &amp; non-essential meta only</td></tr>
+          <tr><td>#FFFFFF</td><td>#3563F0</td><td class="num">5.01:1</td><td>AA</td></tr>
+          <tr><td>#5B8CFF</td><td>#131822</td><td class="num">5.62:1</td><td>AA</td></tr>
+          <tr><td>#F5B041</td><td>#131822</td><td class="num">9.45:1</td><td>AAA</td></tr>
+          <tr><td>#FB923C</td><td>#131822</td><td class="num">7.85:1</td><td>AAA</td></tr>
+          <tr><td>#F87171</td><td>#131822</td><td class="num">6.43:1</td><td>AA</td></tr>
+          <tr><td>#34D399</td><td>#131822</td><td class="num">9.25:1</td><td>AAA</td></tr>
+          <tr><td>#0B0E14</td><td>#F5B041</td><td class="num">10.27:1</td><td>AAA — only valid pairing on amber</td></tr>
+          <tr><td>#0F172A</td><td>#FFFFFF</td><td class="num">17.85:1</td><td>AAA — light theme</td></tr>
+          <tr><td>#475569</td><td>#F8FAFC</td><td class="num">7.24:1</td><td>AAA — light theme</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ==================== TYPOGRAPHY ==================== -->
+    <section class="doc-section" id="typography">
+      <div class="doc-head">
+        <p class="eyebrow">02 / Foundations</p>
+        <h2>Typography</h2>
+        <p>Manrope carries language. IBM Plex Mono carries proof: endpoints, latencies, file paths and every number that supports a claim. Four weights only: 400, 500, 600, 700.</p>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row__meta">
+          <span class="type-row__name">Display / H1</span>
+          <span>48px · 1.1 · 700</span>
+          <span>-0.025em</span>
+        </div>
+        <div class="type-row__sample">
+          <p style="font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); font-weight: var(--fw-bold)">See why your app slows down.</p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row__meta">
+          <span class="type-row__name">H2</span>
+          <span>32px · 1.2 · 600</span>
+          <span>-0.02em</span>
+        </div>
+        <div class="type-row__sample">
+          <p style="font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); font-weight: var(--fw-semibold)">Four commitments, visible in every screen.</p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row__meta">
+          <span class="type-row__name">H3</span>
+          <span>20px · 1.35 · 600</span>
+          <span>-0.01em</span>
+        </div>
+        <div class="type-row__sample">
+          <p style="font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: var(--fw-semibold)">/orders slowed down</p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row__meta">
+          <span class="type-row__name">Body</span>
+          <span>16px · 1.6 · 400</span>
+        </div>
+        <div class="type-row__sample">
+          <p style="font-size: var(--fs-body); line-height: var(--lh-body); max-width: 62ch">Every diagnostic names the symptom, the location, the likely cause, the evidence behind it, and one concrete next step.</p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row__meta">
+          <span class="type-row__name">Body small / UI</span>
+          <span>14px · 1.5 · 500</span>
+        </div>
+        <div class="type-row__sample">
+          <p style="font-size: var(--fs-ui); line-height: var(--lh-ui); font-weight: var(--fw-medium)">Batch line-item lookups into one query, then re-run the profile.</p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row__meta">
+          <span class="type-row__name">Caption / Mono proof</span>
+          <span>13px · 1.45 · 400</span>
+          <span>IBM Plex Mono</span>
+        </div>
+        <div class="type-row__sample">
+          <p class="mono" style="font-variant-numeric: tabular-nums">p95 1.24 s → 3.86 s · 142 queries/req · src/orders/summary.ts:88</p>
+        </div>
+      </div>
+
+      <div class="panel doc-gap-lg">
+        <p class="doc-sub">Tabular numerals — required on every metric</p>
+        <div class="table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><td>queries/req</td><td class="num" style="text-align:right">142</td><td class="num" style="text-align:right">1,208</td><td class="num" style="text-align:right">41,208</td></tr>
+            <tr><td>p95 latency</td><td class="num" style="text-align:right">1.24 s</td><td class="num" style="text-align:right">3.86 s</td><td class="num" style="text-align:right">12.40 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SPACE & SHAPE ==================== -->
+    <section class="doc-section" id="space">
+      <div class="doc-head">
+        <p class="eyebrow">03 / Foundations</p>
+        <h2>Space &amp; shape</h2>
+        <p>A strict 8 px rhythm with a 4 px half-step for icon alignment. Radii stay small: the interface should read as an instrument, not a toy.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="panel">
+          <p class="doc-sub">Spacing scale</p>
+          <div class="space-row"><span class="space-row__label">space-1</span><span class="space-row__bar" style="width:4px"></span><span class="space-row__px">4px</span></div>
+          <div class="space-row"><span class="space-row__label">space-2</span><span class="space-row__bar" style="width:8px"></span><span class="space-row__px">8px</span></div>
+          <div class="space-row"><span class="space-row__label">space-3</span><span class="space-row__bar" style="width:12px"></span><span class="space-row__px">12px</span></div>
+          <div class="space-row"><span class="space-row__label">space-4</span><span class="space-row__bar" style="width:16px"></span><span class="space-row__px">16px</span></div>
+          <div class="space-row"><span class="space-row__label">space-5</span><span class="space-row__bar" style="width:24px"></span><span class="space-row__px">24px</span></div>
+          <div class="space-row"><span class="space-row__label">space-6</span><span class="space-row__bar" style="width:32px"></span><span class="space-row__px">32px</span></div>
+          <div class="space-row"><span class="space-row__label">space-8</span><span class="space-row__bar" style="width:48px"></span><span class="space-row__px">48px</span></div>
+          <div class="space-row"><span class="space-row__label">space-9</span><span class="space-row__bar" style="width:64px"></span><span class="space-row__px">64px</span></div>
+          <div class="space-row"><span class="space-row__label">space-11</span><span class="space-row__bar" style="width:96px"></span><span class="space-row__px">96px</span></div>
+        </div>
+
+        <div class="panel">
+          <p class="doc-sub">Radius</p>
+          <div class="radius-grid">
+            <div class="radius-box" style="border-radius:4px">4</div>
+            <div class="radius-box" style="border-radius:6px">6</div>
+            <div class="radius-box" style="border-radius:8px">8</div>
+            <div class="radius-box" style="border-radius:12px">12</div>
+            <div class="radius-box" style="border-radius:16px">16</div>
+            <div class="radius-box" style="border-radius:999px">full</div>
+          </div>
+          <p class="doc-sub doc-gap-lg">Border &amp; elevation</p>
+          <ul class="rule-list">
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>1px</strong> structural borders, <strong>#343F54</strong> when active or focused.</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>0 1px 2px</strong> maximum shadow. Elevation is expressed with borders and surface contrast.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOGO ==================== -->
+    <section class="doc-section" id="logo">
+      <div class="doc-head">
+        <p class="eyebrow">04 / Identity</p>
+        <h2>Logo system</h2>
+        <p>A geometric W drawn as one continuous lane that climbs to a single point: the origin. Two marks total — the path and its node. No lens, no eye, no bolt, no gauge, no stopwatch.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div>
+          <div class="logo-tile">
+            <img src="brand/logos/whylane-mark-dark.svg" alt="WhyLane mark, dark background" width="72" height="72">
+          </div>
+          <p class="logo-tile__caption">whylane-mark-dark.svg — 24 × 24 grid</p>
+        </div>
+        <div>
+          <div class="logo-tile logo-tile--light">
+            <img src="brand/logos/whylane-mark-light.svg" alt="WhyLane mark, light background" width="72" height="72">
+          </div>
+          <p class="logo-tile__caption">whylane-mark-light.svg — 24 × 24 grid</p>
+        </div>
+        <div>
+          <div class="logo-tile">
+            <img src="brand/logos/whylane-wordmark-dark.svg" alt="WhyLane wordmark, dark background" width="240" height="51">
+          </div>
+          <p class="logo-tile__caption">whylane-wordmark-dark.svg</p>
+        </div>
+        <div>
+          <div class="logo-tile logo-tile--light">
+            <img src="brand/logos/whylane-wordmark-light.svg" alt="WhyLane wordmark, light background" width="240" height="51">
+          </div>
+          <p class="logo-tile__caption">whylane-wordmark-light.svg</p>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2 doc-gap-lg">
+        <div class="panel">
+          <p class="doc-sub">Platform exports</p>
+          <div class="cluster" style="--gap: var(--space-5); align-items: flex-end">
+            <div class="stack" style="--gap: var(--space-2); align-items: center">
+              <img src="brand/logos/favicon.svg" alt="Favicon 32px" width="32" height="32">
+              <span class="logo-tile__caption">32px</span>
+            </div>
+            <div class="stack" style="--gap: var(--space-2); align-items: center">
+              <img src="brand/logos/favicon.svg" alt="Favicon 16px" width="16" height="16">
+              <span class="logo-tile__caption">16px</span>
+            </div>
+            <div class="stack" style="--gap: var(--space-2); align-items: center">
+              <img src="brand/logos/avatar-social-square.svg" alt="Social avatar" width="120" height="120" style="border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-md)">
+              <span class="logo-tile__caption">avatar 1080</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="doc-sub">Rules</p>
+          <ul class="rule-list">
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>Clear space:</strong> 20% of the mark height on every side. Nothing enters the box.</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>Minimum size:</strong> mark 16px, wordmark 96px wide.</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>Never</strong> recolour the mark, stretch it, outline it, or place it on a mid-tone without a container.</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>Optional:</strong> the terminal node may be tinted <span class="mono">#F5B041</span> when it marks an identified origin.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BUTTONS ==================== -->
+    <section class="doc-section" id="buttons">
+      <div class="doc-head">
+        <p class="eyebrow">05 / Components</p>
+        <h2>Buttons</h2>
+        <p>One primary action per view. Secondary actions use a 1 px <span class="mono">#343F54</span> border. Ghost actions are for toolbars and dense rows.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="demo demo--surface">
+          <p class="demo__label">Variants</p>
+          <div class="cluster" style="--gap: var(--space-3)">
+            <button class="btn btn--primary" type="button">Join waitlist</button>
+            <button class="btn btn--secondary" type="button">Secondary</button>
+            <button class="btn btn--ghost" type="button">Ghost</button>
+            <button class="btn btn--secondary" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+        <div class="demo demo--surface">
+          <p class="demo__label">Sizes</p>
+          <div class="cluster" style="--gap: var(--space-3)">
+            <button class="btn btn--primary btn--sm" type="button">Small</button>
+            <button class="btn btn--primary" type="button">Default</button>
+            <button class="btn btn--primary btn--lg" type="button">Large</button>
+          </div>
+        </div>
+        <div class="demo demo--surface">
+          <p class="demo__label">With icon</p>
+          <div class="cluster" style="--gap: var(--space-3)">
+            <button class="btn btn--primary" type="button">
+              Open diagnostic
+              <svg class="btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+            </button>
+            <button class="btn btn--secondary" type="button">Copy evidence</button>
+          </div>
+        </div>
+        <div class="demo demo--surface">
+          <p class="demo__label">In context</p>
+          <div class="form-row">
+            <label class="sr-only" for="demo-email">Work email</label>
+            <input class="input" id="demo-email" type="email" placeholder="you@company.com">
+            <button class="btn btn--primary" type="button">Join</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BADGES ==================== -->
+    <section class="doc-section" id="badges">
+      <div class="doc-head">
+        <p class="eyebrow">06 / Components</p>
+        <h2>Status badges</h2>
+        <p>Four states, never colour alone. Each badge pairs a distinct icon with an explicit label so the meaning survives greyscale and colour blindness.</p>
+      </div>
+
+      <div class="demo demo--surface">
+        <div class="cluster" style="--gap: var(--space-4)">
+          <span class="badge badge--nominal">
+            <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M5.4 8.2l1.8 1.8 3.4-3.6"/></svg>
+            Nominal
+          </span>
+          <span class="badge badge--slowdown">
+            <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5l4 4 2.5-2.5 4.5 4.5"/><path d="M13.5 11.5v-3h-3"/></svg>
+            Slowdown
+          </span>
+          <span class="badge badge--critical">
+            <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2l6.2 11H1.8z"/><path d="M8 6.4v3"/><circle cx="8" cy="11.5" r="0.7" fill="currentColor" stroke="none"/></svg>
+            Critical
+          </span>
+          <span class="badge badge--inconclusive">
+            <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+            Inconclusive
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIELDS ==================== -->
+    <section class="doc-section" id="fields">
+      <div class="doc-head">
+        <p class="eyebrow">07 / Components</p>
+        <h2>Fields</h2>
+        <p>Inputs sit on an inset surface with a 1 px strong border. Focus uses the global 2 px ring; errors use colour plus a written message.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="demo demo--surface">
+          <p class="demo__label">Default</p>
+          <div class="field">
+            <label class="field__label" for="field-email">Work email</label>
+            <input class="input" id="field-email" type="email" placeholder="you@company.com">
+            <p class="field__hint">One email when your build is ready.</p>
+          </div>
+        </div>
+        <div class="demo demo--surface">
+          <p class="demo__label">Error</p>
+          <div class="field">
+            <label class="field__label" for="field-error">Work email</label>
+            <input class="input" id="field-error" type="email" value="you@company" aria-invalid="true" aria-describedby="field-error-msg">
+            <p class="field__hint" id="field-error-msg" style="color: var(--state-critical-fg)">This address is missing a domain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DIAGNOSTIC CARD ==================== -->
+    <section class="doc-section" id="diagnostic">
+      <div class="doc-head">
+        <p class="eyebrow">08 / Signature component</p>
+        <h2>Diagnostic card</h2>
+        <p>Five questions, in a fixed order. The card is the product: symptom, location, probable cause, evidence, next step. Amber appears exactly once — on the cause.</p>
+      </div>
+
+      <div class="doc-diag">
+        <article class="diag" aria-labelledby="diag-doc-title">
+          <h3 class="sr-only" id="diag-doc-title">Diagnostic card example</h3>
+          <header class="diag__head">
+            <span class="badge badge--slowdown">
+              <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5l4 4 2.5-2.5 4.5 4.5"/><path d="M13.5 11.5v-3h-3"/></svg>
+              Slowdown
+            </span>
+            <span class="diag__endpoint">/orders</span>
+            <span class="diag__method">POST</span>
+            <div class="diag__head-right"><span class="diag__meta">2 min ago</span></div>
+          </header>
+
+          <section class="diag__step">
+            <div class="diag__step-head"><span class="diag__num">01</span><span class="diag__label">What happened</span></div>
+            <p class="diag__symptom">/orders slowed down</p>
+            <p class="diag__sub">p95 1.24 s &rarr; 3.86 s <span class="diag__delta">(+211%)</span> &middot; 30 min window</p>
+          </section>
+
+          <section class="diag__step">
+            <div class="diag__step-head"><span class="diag__num">02</span><span class="diag__label">Where</span></div>
+            <p class="diag__where"><span>checkout-api</span><span class="diag__sep">&rsaquo;</span><span>buildOrderSummary()</span></p>
+            <p class="diag__file">src/orders/summary.ts:88</p>
+          </section>
+
+          <section class="diag__step">
+            <div class="diag__step-head"><span class="diag__num">03</span><span class="diag__label">Why, probably</span></div>
+            <div class="diag__cause">
+              <p class="diag__cause-label"><span class="diag__cause-dot" aria-hidden="true"></span>Root cause hypothesis</p>
+              <p class="diag__cause-text"><strong>Likely cause:</strong> repeated SQL queries inside the line-item loop &mdash; one query per item instead of a batched lookup.</p>
+            </div>
+          </section>
+
+          <section class="diag__step">
+            <div class="diag__step-head"><span class="diag__num">04</span><span class="diag__label">With what evidence</span></div>
+            <table class="diag__table">
+              <thead>
+                <tr><th scope="col">Signal</th><th scope="col" class="t-r">Value</th><th scope="col" class="t-r">vs baseline</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Queries / request</td><td class="t-r">142</td><td class="t-r is-delta">+128</td></tr>
+                <tr><td>Time in Postgres</td><td class="t-r">82%</td><td class="t-r is-delta">+37 pts</td></tr>
+                <tr><td>Rows scanned / request</td><td class="t-r">41,208</td><td class="t-r is-delta">&times;6.2</td></tr>
+              </tbody>
+            </table>
+            <p class="diag__caption">Baseline: 14 queries/req &middot; p95 1.24 s &middot; previous 24 h</p>
+          </section>
+
+          <section class="diag__step">
+            <div class="diag__step-head"><span class="diag__num">05</span><span class="diag__label">What to check next</span></div>
+            <div class="diag__next">
+              <svg class="diag__next-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+              <div>
+                <p class="diag__next-text">Batch line-item lookups into one query, then re-run the <span class="mono">/orders</span> profile.</p>
+                <p class="diag__next-note">If confirmed: queries/req &rarr; 15 &middot; p95 &rarr; ~1.3 s</p>
+              </div>
+            </div>
+          </section>
+
+          <footer class="diag__foot">
+            <span>trace 8f2c&middot;a1d4</span>
+            <span>Confidence: high &middot; 3 signals</span>
+          </footer>
+        </article>
+
+        <div class="stack" style="--gap: var(--space-5)">
+          <p class="doc-sub" style="margin:0">Anatomy</p>
+          <ul class="anatomy">
+            <li><span class="anatomy__num">01</span><span><strong>What happened</strong>Symptom and endpoint, with the delta against baseline.</span></li>
+            <li><span class="anatomy__num">02</span><span><strong>Where</strong>Service, function and file:line. Precise enough to open in an editor.</span></li>
+            <li><span class="anatomy__num">03</span><span><strong>Why, probably</strong>One hypothesis, labelled as such, in amber.</span></li>
+            <li><span class="anatomy__num">04</span><span><strong>With what evidence</strong>Mono table, tabular numerals, explicit baseline.</span></li>
+            <li><span class="anatomy__num">05</span><span><strong>What to check next</strong>One action, with the expected result if confirmed.</span></li>
+          </ul>
+          <div class="panel panel--inset">
+            <p class="doc-sub">Evidence block</p>
+            <table class="diag__table">
+              <tbody>
+                <tr><td>Queries / request</td><td class="t-r">142</td><td class="t-r is-delta">+128</td></tr>
+                <tr><td>Time in Postgres</td><td class="t-r">82%</td><td class="t-r is-delta">+37 pts</td></tr>
+              </tbody>
+            </table>
+            <p class="diag__caption">Reusable on its own inside reports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STATES ==================== -->
+    <section class="doc-section" id="states">
+      <div class="doc-head">
+        <p class="eyebrow">09 / System states</p>
+        <h2>Four states, no dead ends</h2>
+        <p>Empty, loading, error and inconclusive. The last one matters most: when the evidence is thin, the interface says so and offers a path forward.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div>
+          <p class="doc-sub">Empty / no data</p>
+          <div class="state">
+            <span class="state__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 13h4l2 3h4l2-3h4"/>
+                <path d="M5.5 5.5h13L20 13v4.5A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5V13z"/>
+              </svg>
+            </span>
+            <p class="state__title">No data for this window</p>
+            <p class="state__text">Run a load test or widen the range to generate a diagnostic.</p>
+            <div class="state__actions"><button class="btn btn--secondary btn--sm" type="button">Widen range</button></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="doc-sub">Loading / skeleton</p>
+          <div class="skeleton" role="status" aria-label="Loading diagnostic">
+            <div class="skeleton__head">
+              <div class="skeleton__bar skeleton__pill"></div>
+              <div class="skeleton__bar w-35"></div>
+            </div>
+            <div class="skeleton__bar w-60"></div>
+            <div class="skeleton__bar w-90"></div>
+            <div class="skeleton__bar w-75"></div>
+            <div class="skeleton__bar w-45"></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="doc-sub">System error</p>
+          <div class="state state--error">
+            <span class="state__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3.5l8.5 15h-17z"/>
+                <path d="M12 9v4.5"/>
+                <circle cx="12" cy="16.4" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <p class="state__title">Diagnostics are unavailable</p>
+            <p class="state__text">The collector did not respond. Your load test is still running and no data was lost.</p>
+            <p class="mono" style="color: var(--state-critical-fg)">502 &middot; collector unreachable &middot; retry in 10 s</p>
+            <div class="state__actions"><button class="btn btn--secondary btn--sm" type="button">Retry</button></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="doc-sub">Diagnostic inconclusive</p>
+          <div class="state state--inconclusive">
+            <span class="state__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"/>
+                <path d="M8.5 12h7"/>
+              </svg>
+            </span>
+            <span class="badge badge--inconclusive" style="margin-top: var(--space-1)">
+              <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+              Inconclusive
+            </span>
+            <p class="state__title">Not enough signal to name a cause</p>
+            <p class="state__text">1 of 3 signals collected. WhyLane will not guess. Ruled out: cold start, network latency, GC pause.</p>
+            <div class="state__actions"><button class="btn btn--secondary btn--sm" type="button">Run a 60 s profile</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RULES ==================== -->
+    <section class="doc-section" id="rules">
+      <div class="doc-head">
+        <p class="eyebrow">10 / Governance</p>
+        <h2>Usage rules</h2>
+        <p>Four rules that keep the system honest. They apply to every new component, screen and export.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="panel">
+          <ul class="rule-list">
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>One action colour.</strong> <span class="mono">#3563F0</span> is for the primary action, active links and focus. Nothing else.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Amber is not an alert.</strong> <span class="mono">#F5B041</span> marks the probable cause only. Slowdowns use <span class="mono">#FB923C</span>.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Never colour alone.</strong> Every state carries an icon and a text label; every chart carries a value.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>No number without a baseline.</strong> A metric is only a proof when the comparison is visible.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="doc-sub">Voice — the only sentence pattern</p>
+          <p class="mono" style="font-size: var(--fs-ui); line-height: 1.7; color: var(--text-primary)">
+            [Concrete symptom]. <span class="text-amber">Likely cause:</span> [probable cause] ([proof]).
+          </p>
+          <p style="margin-top: var(--space-3); font-size: var(--fs-caption); line-height: 1.6; color: var(--text-secondary)">
+            Forbidden: “Critical anomaly detected”, “Something went wrong”, “Please investigate”. If the evidence is missing, write the inconclusive sentence instead.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="docs-footer">
+  <div class="container container--wide docs-footer__inner">
+    <span>WhyLane Design System v1.0</span>
+    <span>Dark first &middot; WCAG AA &middot; 8 px grid</span>
+  </div>
+</footer>
+
+<script>
+  // Theme switch for the reference page only.
+  const themeButtons = document.querySelectorAll("[data-theme-set]");
+  themeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      document.documentElement.dataset.theme = button.dataset.themeSet;
+      themeButtons.forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+    });
+  });
+</script>
+</body>
+</html>

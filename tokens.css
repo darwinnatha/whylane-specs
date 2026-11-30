@@ -1,0 +1,224 @@
+/* ==========================================================================
+   WhyLane — Design Tokens
+   Version 1.0 · Dark first · WCAG AA audited
+   --------------------------------------------------------------------------
+   This file contains design decisions only (custom properties).
+   No selectors, no component styles. Import it before any other stylesheet.
+
+   Contrast ratios in comments are measured against --bg-surface (#131822)
+   unless stated otherwise. See DESIGN_SYSTEM.md §3 for the full matrix.
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------
+     1. SURFACES & NEUTRAL STRUCTURE — 60% of every composition
+     --------------------------------------------------------------------- */
+  --bg-canvas: #0B0E14;          /* Obsidian — page background              */
+  --bg-surface: #131822;         /* Graphite — cards, panels, elevated zones */
+  --bg-surface-hover: #1A202D;   /* Hover state for interactive surfaces     */
+  --bg-inset: #0F131B;           /* Recessed wells, table stripes            */
+  --border-subtle: #232B3A;      /* Structural 1px hairlines                 */
+  --border-strong: #343F54;      /* Active / focused / emphasised borders    */
+
+  /* ---------------------------------------------------------------------
+     2. TEXT — Cloud / Slate / Muted
+     --------------------------------------------------------------------- */
+  --text-primary: #F1F5F9;       /* Cloud   — 16.23:1 on Graphite            */
+  --text-secondary: #94A3B8;     /* Slate   —  6.93:1 on Graphite            */
+  --text-muted: #64748B;         /* Muted   —  3.74:1 · see usage rule §3.4  */
+  --text-on-brand: #FFFFFF;      /* Only on --brand-primary (5.01:1)         */
+  --text-on-accent: #0B0E14;     /* Only on --accent-amber (10.27:1)         */
+
+  /* ---------------------------------------------------------------------
+     3. BRAND — Itten primary, 30% of the composition
+     --------------------------------------------------------------------- */
+  --brand-primary: #3563F0;
+  --brand-primary-hover: #2952D1;
+  --brand-primary-active: #2143AD;
+  --brand-link: #5B8CFF;         /* 5.62:1 on Graphite — text & icon links   */
+  --brand-tint: rgba(53, 99, 240, 0.12);
+  --brand-tint-strong: rgba(53, 99, 240, 0.22);
+
+  /* ---------------------------------------------------------------------
+     4. ACCENT — Itten complement, 10% maximum
+     Reserved for the root-cause reveal. Never for alerts.
+     --------------------------------------------------------------------- */
+  --accent-amber: #F5B041;       /* 9.45:1 on Graphite                       */
+  --accent-amber-tint: rgba(245, 176, 65, 0.09);
+  --accent-amber-border: rgba(245, 176, 65, 0.32);
+
+  /* ---------------------------------------------------------------------
+     5. SYSTEM STATES — always icon + text label, never colour alone
+     --------------------------------------------------------------------- */
+  --state-nominal-fg: #34D399;
+  --state-nominal-bg: rgba(52, 211, 153, 0.12);
+  --state-nominal-border: rgba(52, 211, 153, 0.3);
+
+  --state-slowdown-fg: #FB923C;
+  --state-slowdown-bg: rgba(251, 146, 60, 0.12);
+  --state-slowdown-border: rgba(251, 146, 60, 0.3);
+
+  --state-critical-fg: #F87171;
+  --state-critical-bg: rgba(248, 113, 113, 0.12);
+  --state-critical-border: rgba(248, 113, 113, 0.3);
+
+  --state-inconclusive-fg: #94A3B8;
+  --state-inconclusive-bg: rgba(148, 163, 184, 0.12);
+  --state-inconclusive-border: #343F54;
+
+  /* ---------------------------------------------------------------------
+     6. FOCUS
+     --------------------------------------------------------------------- */
+  --focus-ring: #5B8CFF;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---------------------------------------------------------------------
+     7. TYPOGRAPHY — Manrope for language, IBM Plex Mono for proof
+     --------------------------------------------------------------------- */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, "Liberation Mono", monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --fs-display: 48px;
+  --lh-display: 1.1;
+  --ls-display: -0.025em;
+
+  --fs-h2: 32px;
+  --lh-h2: 1.2;
+  --ls-h2: -0.02em;
+
+  --fs-h3: 20px;
+  --lh-h3: 1.35;
+  --ls-h3: -0.01em;
+
+  --fs-body: 16px;
+  --lh-body: 1.6;
+
+  --fs-ui: 14px;
+  --lh-ui: 1.5;
+
+  --fs-caption: 13px;
+  --lh-caption: 1.45;
+  --ls-label: 0.07em;            /* uppercase mono labels only              */
+
+  /* ---------------------------------------------------------------------
+     8. SPACE — strict 8px grid (4px is the only half-step)
+     --------------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+
+  /* ---------------------------------------------------------------------
+     9. RADII
+     --------------------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* ---------------------------------------------------------------------
+     10. BORDERS & ELEVATION — hairlines instead of diffuse shadows
+     --------------------------------------------------------------------- */
+  --border-width: 1px;
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 12px 32px -20px rgba(0, 0, 0, 0.9),
+    0 0 0 1px var(--border-subtle);
+
+  /* ---------------------------------------------------------------------
+     11. MOTION — short, linear-ish, never decorative
+     --------------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+
+  /* ---------------------------------------------------------------------
+     12. LAYOUT
+     --------------------------------------------------------------------- */
+  --container: 1120px;
+  --container-narrow: 720px;
+  --header-height: 64px;
+  --gutter: 24px;
+
+  /* ---------------------------------------------------------------------
+     13. LIGHT THEME PRIMITIVES — canonical values for report exports
+     --------------------------------------------------------------------- */
+  --light-canvas: #F8FAFC;
+  --light-surface: #FFFFFF;
+  --light-border: #E2E8F0;
+  --light-text-primary: #0F172A;
+  --light-text-secondary: #475569;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   LIGHT THEME
+   Applied with <html data-theme="light">. Semantic tokens are remapped;
+   component styles never need a theme-specific override.
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-canvas: var(--light-canvas);
+  --bg-surface: var(--light-surface);
+  --bg-surface-hover: #F1F5F9;
+  --bg-inset: #F1F5F9;
+  --border-subtle: var(--light-border);
+  --border-strong: #CBD5E1;
+
+  --text-primary: var(--light-text-primary);
+  --text-secondary: var(--light-text-secondary);
+  --text-muted: #64748B;         /* 4.55:1 on --light-canvas — AA compliant */
+
+  --brand-primary: #2952D1;      /* 6.52:1 with white text                   */
+  --brand-primary-hover: #1F41A8;
+  --brand-primary-active: #183585;
+  --brand-link: #2952D1;         /* 6.23:1 on --light-canvas                 */
+  --brand-tint: rgba(41, 82, 209, 0.09);
+  --brand-tint-strong: rgba(41, 82, 209, 0.18);
+
+  --accent-amber: #8A5A00;       /* 5.89:1 on white — amber as *text*        */
+  --accent-amber-tint: rgba(180, 83, 9, 0.07);
+  --accent-amber-border: rgba(180, 83, 9, 0.28);
+
+  --state-nominal-fg: #047857;
+  --state-nominal-bg: rgba(4, 120, 87, 0.08);
+  --state-nominal-border: rgba(4, 120, 87, 0.24);
+
+  --state-slowdown-fg: #B45309;
+  --state-slowdown-bg: rgba(180, 83, 9, 0.08);
+  --state-slowdown-border: rgba(180, 83, 9, 0.24);
+
+  --state-critical-fg: #B91C1C;
+  --state-critical-bg: rgba(185, 28, 28, 0.07);
+  --state-critical-border: rgba(185, 28, 28, 0.22);
+
+  --state-inconclusive-fg: #475569;
+  --state-inconclusive-bg: rgba(71, 85, 105, 0.07);
+  --state-inconclusive-border: #CBD5E1;
+
+  --focus-ring: #2952D1;
+  --shadow-raised: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-overlay: 0 12px 32px -24px rgba(15, 23, 42, 0.35),
+    0 0 0 1px var(--border-subtle);
+
+  color-scheme: light;
+}

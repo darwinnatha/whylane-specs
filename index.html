@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhyLane — See why your app slows down.</title>
+<meta name="description" content="WhyLane connects load tests to what happens inside the code. Every diagnostic names the symptom, the location, the likely cause, the evidence and the next step.">
+<meta name="theme-color" content="#0B0E14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WhyLane — See why your app slows down.">
+<meta property="og:description" content="For developers who need to know why their app slows down. WhyLane connects load tests to what happens inside the code.">
+<meta property="og:image" content="brand/logos/og-banner-social.svg">
+<link rel="icon" href="brand/logos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================================================================
+     HEADER
+     ====================================================================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="WhyLane — home">
+      <img src="brand/logos/whylane-wordmark-dark.svg" alt="WhyLane" width="123" height="26">
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#diagnostic">Diagnostic</a>
+      <a href="#principles">Principles</a>
+      <a href="#precision">Precision</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-note">Private preview</span>
+      <a class="btn btn--primary btn--sm" href="#waitlist">Join waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ======================================================================
+     HERO
+     ====================================================================== -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <div class="hero__topline">
+        <span class="hero__badge">Early access</span>
+        <div class="ab">
+          <span class="ab__label" id="ab-label">Headline test</span>
+          <div class="segmented" role="group" aria-labelledby="ab-label">
+            <button class="segmented__btn" type="button" data-variant="a" aria-pressed="true">A</button>
+            <button class="segmented__btn" type="button" data-variant="b" aria-pressed="false">B</button>
+          </div>
+        </div>
+      </div>
+
+      <h1 id="headline">See why your app slows down.</h1>
+
+      <p class="hero__lede">
+        For developers who need to know why their app slows down, WhyLane
+        <strong>connects load tests to what happens inside the code</strong>.
+      </p>
+
+      <form class="waitlist" data-waitlist>
+        <div class="form-row">
+          <label class="sr-only" for="email-hero">Work email</label>
+          <input class="input" id="email-hero" name="email" type="email" autocomplete="email"
+                 placeholder="you@company.com" required>
+          <button class="btn btn--primary" type="submit">Join waitlist</button>
+        </div>
+        <p class="form-note">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8.5l3.2 3.2L13 4.8"/>
+          </svg>
+          One email when your build is ready. No newsletter.
+        </p>
+      </form>
+    </div>
+
+    <!-- Signature component: the five-question diagnostic -->
+    <div class="hero__visual">
+      <article class="diag" id="diagnostic" aria-labelledby="diag-title">
+        <h2 class="sr-only" id="diag-title">Example diagnostic for the /orders endpoint</h2>
+
+        <header class="diag__head">
+          <span class="badge badge--slowdown">
+            <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 5.5l4 4 2.5-2.5 4.5 4.5"/>
+              <path d="M13.5 11.5v-3h-3"/>
+            </svg>
+            Slowdown
+          </span>
+          <span class="diag__endpoint">/orders</span>
+          <span class="diag__method">POST</span>
+          <div class="diag__head-right">
+            <span class="diag__meta">2 min ago</span>
+          </div>
+        </header>
+
+        <section class="diag__step">
+          <div class="diag__step-head">
+            <span class="diag__num">01</span>
+            <span class="diag__label">What happened</span>
+          </div>
+          <p class="diag__symptom">/orders slowed down</p>
+          <p class="diag__sub">p95 1.24 s &rarr; 3.86 s <span class="diag__delta">(+211%)</span> &middot; 30 min window</p>
+        </section>
+
+        <section class="diag__step">
+          <div class="diag__step-head">
+            <span class="diag__num">02</span>
+            <span class="diag__label">Where</span>
+          </div>
+          <p class="diag__where">
+            <span>checkout-api</span>
+            <span class="diag__sep">&rsaquo;</span>
+            <span>buildOrderSummary()</span>
+          </p>
+          <p class="diag__file">src/orders/summary.ts:88</p>
+        </section>
+
+        <section class="diag__step">
+          <div class="diag__step-head">
+            <span class="diag__num">03</span>
+            <span class="diag__label">Why, probably</span>
+          </div>
+          <div class="diag__cause">
+            <p class="diag__cause-label">
+              <span class="diag__cause-dot" aria-hidden="true"></span>
+              Root cause hypothesis
+            </p>
+            <p class="diag__cause-text">
+              <strong>Likely cause:</strong> repeated SQL queries inside the line-item
+              loop &mdash; one query per item instead of a batched lookup.
+            </p>
+          </div>
+        </section>
+
+        <section class="diag__step">
+          <div class="diag__step-head">
+            <span class="diag__num">04</span>
+            <span class="diag__label">With what evidence</span>
+          </div>
+          <table class="diag__table">
+            <thead>
+              <tr>
+                <th scope="col">Signal</th>
+                <th scope="col" class="t-r">Value</th>
+                <th scope="col" class="t-r">vs baseline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Queries / request</td>
+                <td class="t-r">142</td>
+                <td class="t-r is-delta">+128</td>
+              </tr>
+              <tr>
+                <td>Time in Postgres</td>
+                <td class="t-r">82%</td>
+                <td class="t-r is-delta">+37 pts</td>
+              </tr>
+              <tr>
+                <td>Rows scanned / request</td>
+                <td class="t-r">41,208</td>
+                <td class="t-r is-delta">&times;6.2</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="diag__caption">Baseline: 14 queries/req &middot; p95 1.24 s &middot; previous 24 h</p>
+        </section>
+
+        <section class="diag__step">
+          <div class="diag__step-head">
+            <span class="diag__num">05</span>
+            <span class="diag__label">What to check next</span>
+          </div>
+          <div class="diag__next">
+            <svg class="diag__next-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/>
+            </svg>
+            <div>
+              <p class="diag__next-text">
+                Batch line-item lookups into one query, then re-run the
+                <span class="mono">/orders</span> profile.
+              </p>
+              <p class="diag__next-note">If confirmed: queries/req &rarr; 15 &middot; p95 &rarr; ~1.3 s</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="diag__foot">
+          <span>trace 8f2c&middot;a1d4</span>
+          <span>Confidence: high &middot; 3 signals</span>
+        </footer>
+      </article>
+      <p class="hero__caption">Static preview &middot; data from a 30 min load profile</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     EVIDENCE CHAIN
+     ====================================================================== -->
+<section class="chain" aria-label="How WhyLane connects evidence">
+  <div class="container chain__inner">
+    <span class="chain__step">Load test</span>
+    <svg class="chain__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+    <span class="chain__step">Request trace</span>
+    <svg class="chain__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+    <span class="chain__step">Function</span>
+    <svg class="chain__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+    <span class="chain__step">Query plan</span>
+    <svg class="chain__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+    <span class="chain__step chain__step--end">File:line</span>
+    <span class="chain__note">One lane, from symptom to origin</span>
+  </div>
+</section>
+
+<!-- ======================================================================
+     PRINCIPLES
+     ====================================================================== -->
+<section class="section" id="principles">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Product commitments</p>
+      <h2 class="section-title">Four commitments, visible in every screen.</h2>
+      <p class="lede">They are not values on a wall. Each one changes what the interface shows, hides, or admits.</p>
+    </div>
+
+    <div class="principles">
+      <article class="principle">
+        <div class="principle__top">
+          <span class="principle__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 5.5h17M3.5 12h11M3.5 18.5h6"/>
+            </svg>
+          </span>
+          <span class="principle__num">01</span>
+        </div>
+        <div class="principle__body">
+          <h3>Clarity</h3>
+          <p>The essential first, detail on demand. A diagnostic opens with the symptom and the endpoint. Spans, query plans and stack traces stay one level down.</p>
+        </div>
+      </article>
+
+      <article class="principle">
+        <div class="principle__top">
+          <span class="principle__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20V4M4 20h16"/>
+              <path d="M8 20v-6M13 20V10M18 20V6"/>
+            </svg>
+          </span>
+          <span class="principle__num">02</span>
+        </div>
+        <div class="principle__body">
+          <h3>Proof</h3>
+          <p>Every diagnosis shows the data behind it: the numbers, the baseline, the exact file and line. If a claim has no evidence, it is not in the report.</p>
+        </div>
+      </article>
+
+      <article class="principle">
+        <div class="principle__top">
+          <span class="principle__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"/>
+              <path d="M8.5 12h7"/>
+            </svg>
+          </span>
+          <span class="principle__num">03</span>
+        </div>
+        <div class="principle__body">
+          <h3>Honesty</h3>
+          <p>Low signal is a valid result. When the evidence does not support a cause, WhyLane says so and lists what it ruled out &mdash; instead of guessing.</p>
+        </div>
+      </article>
+
+      <article class="principle">
+        <div class="principle__top">
+          <span class="principle__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 12h13"/>
+              <path d="M11.5 6.5L17 12l-5.5 5.5"/>
+            </svg>
+          </span>
+          <span class="principle__num">04</span>
+        </div>
+        <div class="principle__body">
+          <h3>Accessibility</h3>
+          <p>Every diagnostic ends with one concrete action, written for a developer who is not a performance specialist. No prior tooling knowledge required.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     COMPARISON
+     ====================================================================== -->
+<section class="section" id="precision">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Precision</p>
+      <h2 class="section-title">Two alerts. One tells you where to look.</h2>
+      <p class="lede">Most tools report that something is slow. WhyLane reports what changed, where it happens, and what to check next.</p>
+    </div>
+
+    <div class="compare">
+      <article class="compare__panel compare__panel--vague">
+        <div class="compare__tag">
+          <span>Typical alert</span>
+          <span class="badge badge--critical">
+            <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.2l6.2 11H1.8z"/>
+              <path d="M8 6.4v3"/>
+              <circle cx="8" cy="11.5" r="0.7" fill="currentColor" stroke="none"/>
+            </svg>
+            Critical
+          </span>
+        </div>
+        <h3>Performance degradation detected</h3>
+        <p class="compare__text">Response time exceeded the threshold on /orders. Investigate potential causes.</p>
+        <ul class="compare__list">
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>
+            No evidence attached
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>
+            No service, function or file
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>
+            No next step
+          </li>
+        </ul>
+        <p class="compare__verdict">Tells you something is wrong.</p>
+      </article>
+
+      <article class="compare__panel compare__panel--precise">
+        <div class="compare__tag">
+          <span>WhyLane</span>
+          <span class="badge badge--slowdown">
+            <svg class="badge__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 5.5l4 4 2.5-2.5 4.5 4.5"/>
+              <path d="M13.5 11.5v-3h-3"/>
+            </svg>
+            Slowdown
+          </span>
+        </div>
+        <h3>/orders slowed down</h3>
+        <p class="compare__text"><strong>Likely cause:</strong> repeated SQL queries (142 queries/req).</p>
+        <p><span class="compare__loc">checkout-api &middot; buildOrderSummary() &middot; src/orders/summary.ts:88</span></p>
+        <p class="compare__next">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+          Batch line-item lookups into one query.
+        </p>
+        <p class="compare__verdict">Tells you where to look.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     TONE OF VOICE
+     ====================================================================== -->
+<section class="section section--tight" id="tone">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Tone of voice</p>
+      <h2 class="section-title">Direct, factual, diagnostic.</h2>
+      <p class="lede">No vague alerts. Every sentence names a symptom, a probable cause, or the evidence behind it.</p>
+    </div>
+
+    <div class="tone">
+      <div class="tone__row tone__row--head" aria-hidden="true">
+        <span class="tone__head">Instead of</span>
+        <span class="tone__head">WhyLane writes</span>
+      </div>
+
+      <div class="tone__row">
+        <div class="tone__cell tone__cell--before">
+          <span class="tone__tag">Instead of</span>
+          <svg class="tone__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>
+          <span>Critical anomaly detected. Please investigate.</span>
+        </div>
+        <div class="tone__cell tone__cell--after">
+          <span class="tone__tag">WhyLane writes</span>
+          <svg class="tone__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+          <span>/orders slowed down. <strong>Likely cause:</strong> repeated SQL queries (142 queries/req).</span>
+        </div>
+      </div>
+
+      <div class="tone__row">
+        <div class="tone__cell tone__cell--before">
+          <span class="tone__tag">Instead of</span>
+          <svg class="tone__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>
+          <span>Performance issue suspected in the database layer.</span>
+        </div>
+        <div class="tone__cell tone__cell--after">
+          <span class="tone__tag">WhyLane writes</span>
+          <svg class="tone__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+          <span><strong>Likely cause:</strong> connection pool exhaustion. Evidence: 34/34 connections busy at 14:31.</span>
+        </div>
+      </div>
+
+      <div class="tone__row">
+        <div class="tone__cell tone__cell--before">
+          <span class="tone__tag">Instead of</span>
+          <svg class="tone__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>
+          <span>Insufficient data to compute a result.</span>
+        </div>
+        <div class="tone__cell tone__cell--after">
+          <span class="tone__tag">WhyLane writes</span>
+          <svg class="tone__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+          <span>Not enough signal to conclude. 1 of 3 signals collected &mdash; re-run with a &ge; 60 s profile.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     CTA
+     ====================================================================== -->
+<section class="cta-wrap" id="waitlist">
+  <div class="container">
+    <div class="cta">
+      <p class="eyebrow">Private preview</p>
+      <h2>Get the first build.</h2>
+      <p class="cta__lede">WhyLane is in private preview. Join the list and we will send one email when your workspace is ready.</p>
+      <form class="waitlist" data-waitlist>
+        <div class="form-row">
+          <label class="sr-only" for="email-cta">Work email</label>
+          <input class="input" id="email-cta" name="email" type="email" autocomplete="email"
+                 placeholder="you@company.com" required>
+          <button class="btn btn--primary" type="submit">Join waitlist</button>
+        </div>
+        <p class="form-note">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+          No spam. One email, then nothing until launch.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================================================================
+     FOOTER
+     ====================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="brand/logos/whylane-wordmark-dark.svg" alt="WhyLane" width="113" height="24">
+        <p class="footer__tagline">See why your app slows down.<br>Load tests, connected to the code that caused them.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <div class="footer__col">
+          <span class="eyebrow">Product</span>
+          <a href="#diagnostic">Diagnostic</a>
+          <a href="#principles">Principles</a>
+          <a href="#precision">Precision</a>
+        </div>
+        <div class="footer__col">
+          <span class="eyebrow">System</span>
+          <a href="components.html">Components</a>
+          <a href="DESIGN_SYSTEM.md">Design system</a>
+          <a href="tokens.css">Tokens</a>
+        </div>
+        <div class="footer__col">
+          <span class="eyebrow">Access</span>
+          <a href="#waitlist">Join waitlist</a>
+          <a href="brand/logos/og-banner-social.svg">Brand assets</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 WhyLane</span>
+      <span>Evidence-first diagnostics</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Headline A/B test — presentation only, no analytics.
+  const variants = {
+    a: "See why your app slows down.",
+    b: "Find the why behind performance."
+  };
+  const headline = document.getElementById("headline");
+  document.querySelectorAll("[data-variant]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const key = button.dataset.variant;
+      headline.textContent = variants[key];
+      document.querySelectorAll("[data-variant]").forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+    });
+  });
+
+  // Waitlist — static demo confirmation (no request is sent).
+  document.querySelectorAll("[data-waitlist]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = form.querySelector('input[type="email"]');
+      if (!email.checkValidity()) {
+        email.reportValidity();
+        return;
+      }
+      const success = document.createElement("div");
+      success.className = "waitlist__success";
+      success.setAttribute("role", "status");
+      success.innerHTML =
+        '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>' +
+        "<div><strong>You are on the list.</strong><br>We will send one email when your build is ready.</div>";
+      form.replaceWith(success);
+    });
+  });
+</script>
+</body>
+</html>
